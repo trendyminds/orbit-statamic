@@ -59,7 +59,7 @@ class OrbitSync extends Command
             'composer_version' => $this->composer->getVersion() ?? 'N/A',
             'debug_mode' => config('app.debug'),
             'maintenance_mode' => $this->laravel->isDownForMaintenance(),
-            'ray_enabled' => (bool) env('RAY_ENABLED'),
+            'ray_enabled' => (bool) config('orbit-statamic.ray_enabled'),
             'platform' => 'Laravel',
             'platform_version' => $this->laravel->version(),
             'cms' => 'Statamic',
@@ -90,7 +90,7 @@ class OrbitSync extends Command
 
         try {
             Http::acceptJson()->post('https://kamaji.trendyminds.com/api/transmit', [
-                'key' => getenv('ORBIT_KEY'),
+                'key' => config('orbit-statamic.key'),
                 ...$data,
             ])->throw()->json();
 
